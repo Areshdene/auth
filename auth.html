@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In &amp; Log In</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateX(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    
+    @keyframes fadeOut {
+      from {
+        opacity: 1;
+        transform: translateX(0);
+      }
+      to {
+        opacity: 0;
+        transform: translateX(20px);
+      }
+    }
+    
+    .animate-slide-in {
+      animation: slideIn 0.4s ease-out;
+    }
+    
+    .form-enter {
+      animation: fadeIn 0.5s ease-out forwards;
+    }
+    
+    .form-exit {
+      animation: fadeOut 0.3s ease-out forwards;
+    }
+    
+    .card-container {
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      overflow: hidden;
+    }
+    
+    @media (max-width: 640px) {
+      .social-button span {
+        display: none;
+      }
+    }
+    
+    .input-field {
+      transition: all 0.3s ease;
+    }
+    
+    .input-field:focus {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(30, 64, 175, 0.15);
+    }
+    
+    .button-primary {
+      transition: all 0.3s ease;
+    }
+    
+    .button-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(30, 64, 175, 0.3);
+    }
+    
+    .button-primary:active {
+      transform: translateY(0);
+    }
+    
+    .social-button {
+      transition: all 0.3s ease;
+    }
+    
+    .social-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+    
+    .eye-icon {
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    
+    .eye-icon:hover {
+      transform: scale(1.1);
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full w-full overflow-auto">
+  <div id="app-container" class="h-full w-full flex items-center justify-center p-4" style="background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);">
+   <div class="w-full max-w-md"><!-- Card Container -->
+    <div id="card-container" class="card-container bg-white rounded-2xl shadow-2xl animate-slide-in"><!-- Header with Logo -->
+     <div id="header" class="text-center pt-10 pb-6 px-8">
+      <div id="company-logo" class="inline-flex items-center justify-center mb-4">
+       <svg width="80" height="80" viewbox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="80" height="80" rx="16" fill="url(#gradient1)" /> <path d="M40 20L52 32L40 44L28 32L40 20Z" fill="white" opacity="0.9" /> <path d="M40 36L52 48L40 60L28 48L40 36Z" fill="white" opacity="0.7" /> <circle cx="40" cy="32" r="4" fill="#1e40af" /> <defs>
+         <lineargradient id="gradient1" x1="0" y1="0" x2="80" y2="80" gradientunits="userSpaceOnUse">
+          <stop stop-color="#1e40af" />
+          <stop offset="1" stop-color="#3b82f6" />
+         </lineargradient>
+        </defs>
+       </svg>
+      </div>
+      <h1 id="welcome-title" class="text-3xl font-bold mb-2" style="color: #2d3748;">Welcome Back</h1>
+      <p id="welcome-subtitle" class="text-base" style="color: #718096;">Sign in to continue</p>
+     </div><!-- Toggle Buttons -->
+     <div class="flex border-b" style="border-color: #e2e8f0;"><button id="signin-tab" class="flex-1 py-4 text-center font-semibold transition-all duration-300" style="color: #1e40af; border-bottom: 3px solid #1e40af;"> Sign In </button> <button id="signup-tab" class="flex-1 py-4 text-center font-semibold transition-all duration-300" style="color: #718096; border-bottom: 3px solid transparent;"> Sign Up </button>
+     </div><!-- Sign In Form -->
+     <form id="signin-form" class="p-8 space-y-5">
+      <div><label for="signin-email" id="signin-email-label" class="block text-sm font-medium mb-2" style="color: #4a5568;">Email Address</label> <input type="email" id="signin-email" class="input-field w-full px-4 py-3 rounded-lg border focus:outline-none focus:ring-2" style="border-color: #cbd5e0; background-color: #f7fafc; color: #2d3748;" placeholder="you@example.com" required>
+      </div>
+      <div><label for="signin-password" id="signin-password-label" class="block text-sm font-medium mb-2" style="color: #4a5568;">Password</label>
+       <div class="relative"><input type="password" id="signin-password" class="input-field w-full px-4 py-3 pr-12 rounded-lg border focus:outline-none focus:ring-2" style="border-color: #cbd5e0; background-color: #f7fafc; color: #2d3748;" placeholder="���•••••••" required> <button type="button" class="eye-icon absolute right-4 top-1/2 transform -translate-y-1/2" onclick="togglePassword('signin-password', this)">
+         <svg class="w-5 h-5" style="color: #718096;" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path class="eye-open" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /> <path class="eye-open" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /> <path class="eye-closed hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+         </svg></button>
+       </div>
+      </div>
+      <div class="flex items-center justify-between text-sm"><label class="flex items-center" style="color: #4a5568;"> <input type="checkbox" class="mr-2 rounded" style="color: #1e40af;"> <span>Remember me</span> </label> <a href="#" class="font-medium hover:underline" style="color: #1e40af;">Forgot password?</a>
+      </div><button type="submit" id="signin-submit" class="button-primary w-full py-3 rounded-lg font-semibold text-white" style="background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);"> Sign In </button>
+      <div id="signin-message" class="hidden text-center p-3 rounded-lg text-sm"></div><!-- Divider -->
+      <div class="relative flex items-center">
+       <div class="flex-grow border-t" style="border-color: #e2e8f0;"></div><span class="mx-4 text-sm" style="color: #718096;">Or continue with</span>
+       <div class="flex-grow border-t" style="border-color: #e2e8f0;"></div>
+      </div><!-- Social Login Buttons -->
+      <div class="grid grid-cols-2 sm:grid-cols-2 gap-3"><button type="button" class="social-button flex items-center justify-center px-3 sm:px-4 py-3 rounded-lg border" style="border-color: #e2e8f0; background-color: #ffffff;">
+        <svg class="w-5 h-5 sm:mr-2" viewbox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" /> <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" /> <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" /> <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
+        </svg><span class="text-sm font-medium" style="color: #4a5568;">Google</span> </button> <button type="button" class="social-button flex items-center justify-center px-4 py-3 rounded-lg border" style="border-color: #e2e8f0; background-color: #ffffff;">
+        <svg class="w-5 h-5 mr-2" fill="#1877F2" viewbox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+        </svg><span class="text-sm font-medium" style="color: #4a5568;">Facebook</span> </button> <button type="button" class="social-button flex items-center justify-center px-4 py-3 rounded-lg border" style="border-color: #e2e8f0; background-color: #ffffff;">
+        <svg class="w-5 h-5 mr-2" viewbox="0 0 24 24"><path fill="#F25022" d="M0 0h11.377v11.372H0z" /> <path fill="#7FBA00" d="M12.623 0H24v11.372H12.623z" /> <path fill="#00A4EF" d="M0 12.628h11.377V24H0z" /> <path fill="#FFB900" d="M12.623 12.628H24V24H12.623z" />
+        </svg><span class="text-sm font-medium" style="color: #4a5568;">Microsoft</span> </button> <button type="button" class="social-button flex items-center justify-center px-4 py-3 rounded-lg border" style="border-color: #e2e8f0; background-color: #ffffff;">
+        <svg class="w-5 h-5 mr-2" fill="#000000" viewbox="0 0 24 24"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z" />
+        </svg><span class="text-sm font-medium" style="color: #4a5568;">Apple</span> </button>
+      </div>
+     </form><!-- Sign Up Form (Hidden by default) -->
+     <form id="signup-form" class="p-8 space-y-5 hidden">
+      <div><label for="signup-name" id="signup-name-label" class="block text-sm font-medium mb-2" style="color: #4a5568;">Full Name</label> <input type="text" id="signup-name" class="input-field w-full px-4 py-3 rounded-lg border focus:outline-none focus:ring-2" style="border-color: #cbd5e0; background-color: #f7fafc; color: #2d3748;" placeholder="John Doe" required>
+      </div>
+      <div><label for="signup-email" id="signup-email-label" class="block text-sm font-medium mb-2" style="color: #4a5568;">Email Address</label> <input type="email" id="signup-email" class="input-field w-full px-4 py-3 rounded-lg border focus:outline-none focus:ring-2" style="border-color: #cbd5e0; background-color: #f7fafc; color: #2d3748;" placeholder="you@example.com" required>
+      </div>
+      <div><label for="signup-password" id="signup-password-label" class="block text-sm font-medium mb-2" style="color: #4a5568;">Password</label>
+       <div class="relative"><input type="password" id="signup-password" class="input-field w-full px-4 py-3 pr-12 rounded-lg border focus:outline-none focus:ring-2" style="border-color: #cbd5e0; background-color: #f7fafc; color: #2d3748;" placeholder="••••���•••" required> <button type="button" class="eye-icon absolute right-4 top-1/2 transform -translate-y-1/2" onclick="togglePassword('signup-password', this)">
+         <svg class="w-5 h-5" style="color: #718096;" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path class="eye-open" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /> <path class="eye-open" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /> <path class="eye-closed hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+         </svg></button>
+       </div>
+      </div>
+      <div><label for="signup-confirm" class="block text-sm font-medium mb-2" style="color: #4a5568;">Confirm Password</label>
+       <div class="relative"><input type="password" id="signup-confirm" class="input-field w-full px-4 py-3 pr-12 rounded-lg border focus:outline-none focus:ring-2" style="border-color: #cbd5e0; background-color: #f7fafc; color: #2d3748;" placeholder="••••••••" required> <button type="button" class="eye-icon absolute right-4 top-1/2 transform -translate-y-1/2" onclick="togglePassword('signup-confirm', this)">
+         <svg class="w-5 h-5" style="color: #718096;" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path class="eye-open" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /> <path class="eye-open" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /> <path class="eye-closed hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+         </svg></button>
+       </div>
+      </div><button type="submit" id="signup-submit" class="button-primary w-full py-3 rounded-lg font-semibold text-white" style="background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);"> Create Account </button>
+      <div id="signup-message" class="hidden text-center p-3 rounded-lg text-sm"></div><!-- Divider -->
+      <div class="relative flex items-center">
+       <div class="flex-grow border-t" style="border-color: #e2e8f0;"></div><span class="mx-4 text-sm" style="color: #718096;">Or sign up with</span>
+       <div class="flex-grow border-t" style="border-color: #e2e8f0;"></div>
+      </div><!-- Social Login Buttons -->
+      <div class="grid grid-cols-2 sm:grid-cols-2 gap-3"><button type="button" class="social-button flex items-center justify-center px-3 sm:px-4 py-3 rounded-lg border" style="border-color: #e2e8f0; background-color: #ffffff;">
+        <svg class="w-5 h-5 sm:mr-2" viewbox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" /> <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" /> <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" /> <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
+        </svg><span class="text-sm font-medium" style="color: #4a5568;">Google</span> </button> <button type="button" class="social-button flex items-center justify-center px-4 py-3 rounded-lg border" style="border-color: #e2e8f0; background-color: #ffffff;">
+        <svg class="w-5 h-5 mr-2" fill="#1877F2" viewbox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+        </svg><span class="text-sm font-medium" style="color: #4a5568;">Facebook</span> </button> <button type="button" class="social-button flex items-center justify-center px-4 py-3 rounded-lg border" style="border-color: #e2e8f0; background-color: #ffffff;">
+        <svg class="w-5 h-5 mr-2" viewbox="0 0 24 24"><path fill="#F25022" d="M0 0h11.377v11.372H0z" /> <path fill="#7FBA00" d="M12.623 0H24v11.372H12.623z" /> <path fill="#00A4EF" d="M0 12.628h11.377V24H0z" /> <path fill="#FFB900" d="M12.623 12.628H24V24H12.623z" />
+        </svg><span class="text-sm font-medium" style="color: #4a5568;">Microsoft</span> </button> <button type="button" class="social-button flex items-center justify-center px-4 py-3 rounded-lg border" style="border-color: #e2e8f0; background-color: #ffffff;">
+        <svg class="w-5 h-5 mr-2" fill="#000000" viewbox="0 0 24 24"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z" />
+        </svg><span class="text-sm font-medium" style="color: #4a5568;">Apple</span> </button>
+      </div>
+     </form><!-- Footer -->
+     <div class="px-8 pb-8 text-center text-sm" style="color: #718096;">
+      <p>Protected by industry-standard encryption</p>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+    const defaultConfig = {
+      background_color: "#f5f5f5",
+      surface_color: "#ffffff",
+      text_color: "#2d3748",
+      primary_action_color: "#1e40af",
+      secondary_action_color: "#3b82f6",
+      font_family: "Inter",
+      font_size: 16,
+      welcome_title: "Welcome Back",
+      welcome_subtitle: "Sign in to continue",
+      email_label: "Email Address",
+      password_label: "Password",
+      name_label: "Full Name",
+      signin_button: "Sign In",
+      signup_button: "Create Account"
+    };
+
+    let config = {};
+    
+    const signinTab = document.getElementById('signin-tab');
+    const signupTab = document.getElementById('signup-tab');
+    const signinForm = document.getElementById('signin-form');
+    const signupForm = document.getElementById('signup-form');
+    const welcomeTitle = document.getElementById('welcome-title');
+    const welcomeSubtitle = document.getElementById('welcome-subtitle');
+    
+    function togglePassword(inputId, button) {
+      const input = document.getElementById(inputId);
+      const eyeOpen = button.querySelectorAll('.eye-open');
+      const eyeClosed = button.querySelectorAll('.eye-closed');
+      
+      if (input.type === 'password') {
+        input.type = 'text';
+        eyeOpen.forEach(el => el.classList.add('hidden'));
+        eyeClosed.forEach(el => el.classList.remove('hidden'));
+      } else {
+        input.type = 'password';
+        eyeOpen.forEach(el => el.classList.remove('hidden'));
+        eyeClosed.forEach(el => el.classList.add('hidden'));
+      }
+    }
+    
+    function switchToSignIn() {
+      signinTab.style.color = config.primary_action_color || defaultConfig.primary_action_color;
+      signinTab.style.borderBottomColor = config.primary_action_color || defaultConfig.primary_action_color;
+      signupTab.style.color = '#718096';
+      signupTab.style.borderBottomColor = 'transparent';
+      
+      const cardContainer = document.getElementById('card-container');
+      const signinHeight = signinForm.scrollHeight;
+      
+      signupForm.classList.add('form-exit');
+      setTimeout(() => {
+        signupForm.classList.add('hidden');
+        signupForm.classList.remove('form-exit');
+        signinForm.classList.remove('hidden');
+        
+        requestAnimationFrame(() => {
+          signinForm.classList.add('form-enter');
+          setTimeout(() => {
+            signinForm.classList.remove('form-enter');
+          }, 500);
+        });
+      }, 300);
+      
+      welcomeTitle.textContent = config.welcome_title || defaultConfig.welcome_title;
+      welcomeSubtitle.textContent = config.welcome_subtitle || defaultConfig.welcome_subtitle;
+    }
+    
+    function switchToSignUp() {
+      signupTab.style.color = config.primary_action_color || defaultConfig.primary_action_color;
+      signupTab.style.borderBottomColor = config.primary_action_color || defaultConfig.primary_action_color;
+      signinTab.style.color = '#718096';
+      signinTab.style.borderBottomColor = 'transparent';
+      
+      const cardContainer = document.getElementById('card-container');
+      const signupHeight = signupForm.scrollHeight;
+      
+      signinForm.classList.add('form-exit');
+      setTimeout(() => {
+        signinForm.classList.add('hidden');
+        signinForm.classList.remove('form-exit');
+        signupForm.classList.remove('hidden');
+        
+        requestAnimationFrame(() => {
+          signupForm.classList.add('form-enter');
+          setTimeout(() => {
+            signupForm.classList.remove('form-enter');
+          }, 500);
+        });
+      }, 300);
+      
+      welcomeTitle.textContent = 'Create Account';
+      welcomeSubtitle.textContent = 'Join us today';
+    }
+    
+    window.togglePassword = togglePassword;
+    
+    signinTab.addEventListener('click', switchToSignIn);
+    signupTab.addEventListener('click', switchToSignUp);
+    
+    signinForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const messageDiv = document.getElementById('signin-message');
+      messageDiv.textContent = '✓ Successfully signed in!';
+      messageDiv.style.backgroundColor = '#d1fae5';
+      messageDiv.style.color = '#065f46';
+      messageDiv.classList.remove('hidden');
+      
+      setTimeout(() => {
+        signinForm.reset();
+        messageDiv.classList.add('hidden');
+      }, 3000);
+    });
+    
+    signupForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const password = document.getElementById('signup-password').value;
+      const confirm = document.getElementById('signup-confirm').value;
+      const messageDiv = document.getElementById('signup-message');
+      
+      if (password !== confirm) {
+        messageDiv.textContent = '✗ Passwords do not match';
+        messageDiv.style.backgroundColor = '#fee2e2';
+        messageDiv.style.color = '#991b1b';
+        messageDiv.classList.remove('hidden');
+        return;
+      }
+      
+      messageDiv.textContent = '✓ Account created successfully!';
+      messageDiv.style.backgroundColor = '#d1fae5';
+      messageDiv.style.color = '#065f46';
+      messageDiv.classList.remove('hidden');
+      
+      setTimeout(() => {
+        signupForm.reset();
+        messageDiv.classList.add('hidden');
+        switchToSignIn();
+      }, 3000);
+    });
+
+    async function onConfigChange(newConfig) {
+      const appContainer = document.getElementById('app-container');
+      const cardElements = document.querySelectorAll('.bg-white');
+      const titleElement = document.getElementById('welcome-title');
+      const subtitleElement = document.getElementById('welcome-subtitle');
+      const header = document.getElementById('header');
+      const labels = document.querySelectorAll('label');
+      const inputs = document.querySelectorAll('input');
+      const buttons = document.querySelectorAll('.button-primary');
+      
+      const bgColor = newConfig.background_color || defaultConfig.background_color;
+      const surfaceColor = newConfig.surface_color || defaultConfig.surface_color;
+      const textColor = newConfig.text_color || defaultConfig.text_color;
+      const primaryColor = newConfig.primary_action_color || defaultConfig.primary_action_color;
+      const secondaryColor = newConfig.secondary_action_color || defaultConfig.secondary_action_color;
+      const fontFamily = newConfig.font_family || defaultConfig.font_family;
+      const fontSize = newConfig.font_size || defaultConfig.font_size;
+      
+      appContainer.style.background = `linear-gradient(135deg, ${bgColor} 0%, ${adjustColorBrightness(bgColor, -10)} 100%)`;
+      
+      cardElements.forEach(el => {
+        el.style.backgroundColor = surfaceColor;
+      });
+      
+      titleElement.style.color = textColor;
+      titleElement.style.fontFamily = `${fontFamily}, Arial, sans-serif`;
+      titleElement.style.fontSize = `${fontSize * 1.875}px`;
+      titleElement.textContent = newConfig.welcome_title || defaultConfig.welcome_title;
+      
+      subtitleElement.style.fontFamily = `${fontFamily}, Arial, sans-serif`;
+      subtitleElement.style.fontSize = `${fontSize}px`;
+      subtitleElement.textContent = newConfig.welcome_subtitle || defaultConfig.welcome_subtitle;
+      
+      labels.forEach(label => {
+        label.style.fontFamily = `${fontFamily}, Arial, sans-serif`;
+        label.style.fontSize = `${fontSize * 0.875}px`;
+      });
+      
+      document.getElementById('signin-email-label').textContent = newConfig.email_label || defaultConfig.email_label;
+      document.getElementById('signin-password-label').textContent = newConfig.password_label || defaultConfig.password_label;
+      document.getElementById('signup-email-label').textContent = newConfig.email_label || defaultConfig.email_label;
+      document.getElementById('signup-password-label').textContent = newConfig.password_label || defaultConfig.password_label;
+      document.getElementById('signup-name-label').textContent = newConfig.name_label || defaultConfig.name_label;
+      
+      document.getElementById('signin-submit').textContent = newConfig.signin_button || defaultConfig.signin_button;
+      document.getElementById('signup-submit').textContent = newConfig.signup_button || defaultConfig.signup_button;
+      
+      inputs.forEach(input => {
+        input.style.fontFamily = `${fontFamily}, Arial, sans-serif`;
+        input.style.fontSize = `${fontSize}px`;
+        input.style.color = textColor;
+      });
+      
+      buttons.forEach(button => {
+        button.style.background = `linear-gradient(135deg, ${primaryColor} 0%, ${secondaryColor} 100%)`;
+        button.style.fontFamily = `${fontFamily}, Arial, sans-serif`;
+        button.style.fontSize = `${fontSize}px`;
+      });
+      
+      const activeTab = signinForm.classList.contains('hidden') ? signupTab : signinTab;
+      activeTab.style.color = primaryColor;
+      activeTab.style.borderBottomColor = primaryColor;
+    }
+    
+    function adjustColorBrightness(hex, percent) {
+      const num = parseInt(hex.replace("#",""), 16);
+      const amt = Math.round(2.55 * percent);
+      const R = (num >> 16) + amt;
+      const G = (num >> 8 & 0x00FF) + amt;
+      const B = (num & 0x0000FF) + amt;
+      return "#" + (0x1000000 + (R<255?R<1?0:R:255)*0x10000 +
+        (G<255?G<1?0:G:255)*0x100 + (B<255?B<1?0:B:255))
+        .toString(16).slice(1);
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (newConfig) => {
+          config = newConfig;
+          await onConfigChange(config);
+        },
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (value) => {
+                config.background_color = value;
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            },
+            {
+              get: () => config.surface_color || defaultConfig.surface_color,
+              set: (value) => {
+                config.surface_color = value;
+                window.elementSdk.setConfig({ surface_color: value });
+              }
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => {
+                config.text_color = value;
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            },
+            {
+              get: () => config.primary_action_color || defaultConfig.primary_action_color,
+              set: (value) => {
+                config.primary_action_color = value;
+                window.elementSdk.setConfig({ primary_action_color: value });
+              }
+            },
+            {
+              get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+              set: (value) => {
+                config.secondary_action_color = value;
+                window.elementSdk.setConfig({ secondary_action_color: value });
+              }
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || defaultConfig.font_family,
+            set: (value) => {
+              config.font_family = value;
+              window.elementSdk.setConfig({ font_family: value });
+            }
+          },
+          fontSizeable: {
+            get: () => config.font_size || defaultConfig.font_size,
+            set: (value) => {
+              config.font_size = value;
+              window.elementSdk.setConfig({ font_size: value });
+            }
+          }
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ["welcome_title", config.welcome_title || defaultConfig.welcome_title],
+          ["welcome_subtitle", config.welcome_subtitle || defaultConfig.welcome_subtitle],
+          ["email_label", config.email_label || defaultConfig.email_label],
+          ["password_label", config.password_label || defaultConfig.password_label],
+          ["name_label", config.name_label || defaultConfig.name_label],
+          ["signin_button", config.signin_button || defaultConfig.signin_button],
+          ["signup_button", config.signup_button || defaultConfig.signup_button]
+        ])
+      });
+      
+      config = window.elementSdk.config;
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9ab528c76400c6e4',t:'MTc2NTI5MDE5NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
